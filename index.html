@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Food Nutrition Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Static Indian nutrition guide</p>
+        <h1>Indian Food Nutrition Explorer</h1>
+        <p class="lead">
+          Search everyday Indian foods, compare macros quickly, and click a food image to open the full nutrition profile.
+        </p>
+        <div class="hero-pills" aria-label="Highlights">
+          <span>Protein</span>
+          <span>Carbs</span>
+          <span>Fat</span>
+          <span>Fiber</span>
+          <span>Calories</span>
+        </div>
+      </div>
+
+      <form id="searchForm" class="search-panel" autocomplete="off">
+        <label class="sr-only" for="searchInput">Search foods</label>
+        <input
+          id="searchInput"
+          name="search"
+          type="search"
+          placeholder="Search roti, idli, dosa, street food..."
+        >
+        <button type="submit">Search Foods</button>
+        <p class="search-note">Click any food image to view complete nutrition details.</p>
+      </form>
+    </header>
+
+    <main>
+      <section class="results-head">
+        <div>
+          <p class="section-label">Food Directory</p>
+          <h2 id="resultsTitle">Showing 0 foods</h2>
+        </div>
+        <button id="clearSearch" class="ghost-button" type="button">Show All</button>
+      </section>
+
+      <p id="noResults" class="no-results hidden" aria-live="polite"></p>
+      <section id="results" class="cards-grid" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="foodModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalFoodName">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close" type="button" aria-label="Close nutrition details">Close</button>
+
+      <div class="modal-media">
+        <img id="modalFoodImage" src="" alt="">
+      </div>
+
+      <div class="modal-body">
+        <p id="modalFoodRegion" class="modal-region"></p>
+        <h3 id="modalFoodName"></h3>
+        <p id="modalFoodDescription" class="modal-description"></p>
+
+        <div class="modal-meta">
+          <div>
+            <span>Serving Size</span>
+            <strong id="modalFoodServing"></strong>
+          </div>
+          <div>
+            <span>Calories</span>
+            <strong id="modalFoodCalories"></strong>
+          </div>
+        </div>
+
+        <div id="modalNutritionGrid" class="nutrition-grid nutrition-grid--modal"></div>
+
+        <a id="modalFoodSource" class="source-link" href="#" target="_blank" rel="noreferrer">
+          Open image source
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
